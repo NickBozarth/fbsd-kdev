@@ -1,0 +1,8 @@
+CSRC_DIR ?= ${KDEV_DIR}/csrc
+
+.PATH: ${CSRC_DIR}
+SRCS += cmod.c
+CFLAGS += -DKDEV_MODULE_NAME=${PKG_NAME}
+
+
+CLEANFILES += cmod.o

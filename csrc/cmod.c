@@ -15,24 +15,22 @@
 #define KMOD_IDENT(name) _KMOD_IDENT(name)
 
 
-extern void rust_hello_load(void);
-extern void rust_hello_unload(void);
+extern int raw_modevent(module_t mod, int type, void *arg);
 
-static int modevent(module_t mod, int type, void *arg) {
-    switch (type) {
-    case MOD_LOAD:
-        rust_hello_load();
-        return (0);
-    case MOD_UNLOAD:
-        rust_hello_unload();
-        return (0);
-    default:
-        return (EOPNOTSUPP);
-    }
-}
+// static int modevent(module_t mod, int type, void *arg) {
+//     switch (type) {
+//     case MOD_LOAD:
+//         init();
+//         return (0);
+//     case MOD_UNLOAD:
+//         return (0);
+//     default:
+//         return (EOPNOTSUPP);
+//     }
+// }
 
 static moduledata_t mod = {
-    STR(KDEV_MODULE_NAME) , modevent, NULL
+    STR(KDEV_MODULE_NAME) , raw_modevent, NULL
 };
 
 DECLARE_MODULE(KMOD_IDENT(KDEV_MODULE_NAME), mod, SI_SUB_DRIVERS, SI_ORDER_MIDDLE);

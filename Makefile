@@ -39,12 +39,12 @@ PKG_NAME != cargo metadata --no-deps --format-version 1 \
 
 KMOD         ?= ${PKG_NAME}
 RUSTOBJ       = ${PKG_NAME}.o
-INIT_FN_NAME ?= init
+MODEVENT_FN_NAME ?= modevent
 KMOD_OUT_DIR ?= target/bsd.kmod
 
 # --- Locate the kdev crate  --------------------------------------------------
 
-KDEV_DEP   ?= kdev
+KDEV_DEP   ?= fbsd-kdev
 KDEV_CACHE  = target/.kdev-dir
 KMOD_FNAME  = rust_kmod.mk
 
@@ -53,13 +53,13 @@ KMOD_FNAME  = rust_kmod.mk
 KDEV_DIR != cargo metadata --format-version 1	\
 			| jq -r '							\
 				.packages[] 					\
-				| select(.name == "kdev")		\
+				| select(.name == "${KDEV_DEP}")\
 				| .manifest_path 				\
 				| sub("/Cargo.toml"; "")		\
 			'
 
 .if empty(KDEV_DIR)
-.error Make sure kdev is a dependency and KDEV_DEP matches the crate name
+.error Make sure ${KDEV_DEP} is a dependency and KDEV_DEP matches the crate name
 .endif
 
 # --- Pull in kdev's C pieces -------------------------------------------------
@@ -82,9 +82,9 @@ ${RUSTOBJ}: src/lib.rs Cargo.toml .cargo/config.toml
 	touch src/lib.rs
 	cargo rustc --release --crate-type=staticlib -- \
 		--emit=obj=${.OBJDIR}/${.TARGET} ${RUSTFLAGS_OBJ}
-	@nm -g --defined-only ${.OBJDIR}/${.TARGET} | grep -q -w "${INIT_FN_NAME}" || { \
-		echo "Make sure a fn named '${INIT_FN_NAME}' exists and is" \
-		     "marked 'pub' + 'extern \"C\"' + 'no_mangle'"; \
+	@nm -g --defined-only ${.OBJDIR}/${.TARGET} | grep -q -w "${MODEVENT_FN_NAME}" || { \
+		echo "Make sure a fn named '${MODEVENT_FN_NAME}' exists and is" \
+		     "marked 'pub' + 'extern \"Rust\"' + 'no_mangle'"; \
 		exit 1; }
 
 OBJS       += ${RUSTOBJ}
