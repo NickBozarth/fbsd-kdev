@@ -3,12 +3,12 @@
 version = 4
 
 [[package]]
-name = "experimental"
+name = "fbsd-kdev"
+version = "0.1.0"
+
+[[package]]
+name = "hello"
 version = "0.1.0"
 dependencies = [
  "fbsd-kdev",
 ]
-
-[[package]]
-name = "fbsd-kdev"
-version = "0.1.0"

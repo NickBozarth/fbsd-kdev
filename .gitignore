@@ -1,2 +1,2 @@
-fbsd-kdev/target
 target/
+examples/**/target/

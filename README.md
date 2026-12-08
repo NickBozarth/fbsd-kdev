@@ -1,5 +1,6 @@
 # fbsd-kdev
 
+> **Note** Readme is out of date
 > **Note:** This project is currently under active development. Expect changes and potential issues.
 
 fbsd-kdev is a framework for writing FreeBSD kernel devices in Rust. It is designed to leverage the memory safe features of Rust while writing kernel devices for ease of development. It provides safe abstractions for many features in the FreeBSD kernel. Compile into a static library (.a) on a development machine and link it to a FreeBSD kernel object (.ko) using the FreeBSD build environment.
